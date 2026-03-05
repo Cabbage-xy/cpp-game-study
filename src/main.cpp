@@ -144,9 +144,9 @@ private:
 void showSplashScreen(sf::RenderWindow& window)
 {
     // 加载字体（使用系统默认字体，也可以指定字体文件）
-    // sf::Font font;
+    sf::Font font;
 
-    sf::Text gameText(sf::Font(), "GAME", 100);
+    sf::Text gameText(font, "GAME", 100);
     gameText.setFillColor(sf::Color::Green);
     gameText.setPosition(sf::Vector2f(250.f, 250.f));
 
@@ -206,13 +206,10 @@ void gameScene(sf::RenderWindow& window)
     // 创建玩家
     Player player(screenWidth, screenHeight);
 
-    sf::Clock clock;
-    int frameCount = 0;
-
     // 敌人相关
     std::vector<Enemy> enemies;
     sf::Clock enemySpawnClock;
-    const float spawnInterval = 1.5f; // 每1.5秒生成一个敌人
+    const float spawnInterval = .5f; // 每0.5秒生成一个敌人
 
     while (window.isOpen())
     {
@@ -225,7 +222,7 @@ void gameScene(sf::RenderWindow& window)
         // 生成敌人
         if (enemySpawnClock.getElapsedTime().asSeconds() >= spawnInterval)
         {
-            // enemies.emplace_back(screenWidth, screenHeight);
+            enemies.emplace_back(screenWidth, screenHeight);
             enemySpawnClock.restart();
         }
 
@@ -258,14 +255,6 @@ void gameScene(sf::RenderWindow& window)
         }
         
         window.display();
-
-        frameCount++;
-        if (clock.getElapsedTime().asSeconds() >= 1.0f)
-        {
-            std::cout << "FPS: " << frameCount << std::endl;
-            frameCount = 0;
-            clock.restart(); // 重置时钟
-        }
     }
 }
 
