@@ -70,13 +70,17 @@ public:
         window.draw(square);
     }
     
+    sf::FloatRect getBounds() const
+    {
+        return square.getGlobalBounds();
+    }
+    
     bool isOutOfBounds(float screenWidth, float screenHeight)
     {
         sf::Vector2f pos = square.getPosition();
         return pos.x < -100.f || pos.x > screenWidth + 100.f || 
                pos.y < -100.f || pos.y > screenHeight + 100.f;
     }
-    
 private:
     sf::RectangleShape square;
     sf::Vector2f direction;
@@ -131,6 +135,11 @@ public:
     void draw(sf::RenderWindow& window)
     {
         window.draw(circle);
+    }
+    
+    sf::FloatRect getBounds() const
+    {
+        return circle.getGlobalBounds();
     }
     
 private:
@@ -210,6 +219,13 @@ void gameScene(sf::RenderWindow& window)
     std::vector<Enemy> enemies;
     sf::Clock enemySpawnClock;
     const float spawnInterval = .5f; // 每0.5秒生成一个敌人
+    
+    // 碰撞闪烁效果
+    bool isFlashing = false;
+    sf::Clock flashClock;
+    const float flashDuration = 0.1f; // 闪烁持续时间
+    int flashCount = 0;
+    const int maxFlashes = 3; // 闪烁次数
 
     while (window.isOpen())
     {
@@ -239,6 +255,12 @@ void gameScene(sf::RenderWindow& window)
             }
             else
             {
+                // 使用SFML内置碰撞检测
+                if (player.getBounds().findIntersection(enemies[i].getBounds()).has_value())
+                {
+                    std::cout << "碰撞发生！" << std::endl;
+                    // 这里可以添加碰撞后的逻辑，比如游戏结束、扣分等
+                }
                 i++;
             }
         }
