@@ -154,7 +154,11 @@ void showSplashScreen(sf::RenderWindow& window)
 {
     // 加载字体（使用系统默认字体，也可以指定字体文件）
     sf::Font font;
-
+    if (!font.openFromFile("C:\\Windows\\Fonts\\arial.ttf"))
+    {
+        std::cerr << "无法加载字体文件！" << std::endl;
+        return;
+    }
     sf::Text gameText(font, "GAME", 100);
     gameText.setFillColor(sf::Color::Green);
     gameText.setPosition(sf::Vector2f(250.f, 250.f));
